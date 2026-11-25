@@ -11,8 +11,6 @@ Facts about the raw data (17,880 rows, 866 fraudulent):
 """
 import pandas as pd
 
-from src import settings
-
 
 def load_raw() -> pd.DataFrame:
     """Read settings.RAW_CSV into a dataframe."""

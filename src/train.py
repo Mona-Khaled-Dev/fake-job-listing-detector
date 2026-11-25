@@ -7,8 +7,6 @@ Run as: python -m src.train
 """
 from sklearn.pipeline import Pipeline
 
-from src import settings
-from src.prepare import load_train_test, make_metadata_features, make_text_features
 
 
 def make_classifier(algo: str):

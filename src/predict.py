@@ -2,9 +2,6 @@
 
 The ONLY file the web app talks to.
 """
-from src import settings
-from src.clean import clean_text
-from src.why_flagged import explain_prediction
 
 _MODEL = None  # loaded once, reused
 

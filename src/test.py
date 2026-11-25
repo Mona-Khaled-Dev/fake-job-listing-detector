@@ -8,9 +8,6 @@ F1, false-positive rate and PR-AUC.
 """
 import pandas as pd
 
-from src import settings
-from src.prepare import load_train_test
-
 
 def load_model(featureset: str, algo: str):
     """joblib.load(settings.model_path(featureset, algo))."""
