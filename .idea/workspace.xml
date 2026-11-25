@@ -4,9 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="62cc51bb-1764-498d-a4eb-8f84027e27f8" name="Changes" comment="project initialised">
-      <change beforePath="$PROJECT_DIR$/.idea/fake-job-listing-detector.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/fake-job-listing-detector.iml" afterDir="false" />
+    <list default="true" id="62cc51bb-1764-498d-a4eb-8f84027e27f8" name="Changes" comment="added dataset">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/reports/figures/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/find_fraud_patterns.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/prepare.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/settings.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/why_flagged.py" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -107,7 +111,7 @@
       <workItem from="1795376460507" duration="467000" />
       <workItem from="1795377007661" duration="5157000" />
       <workItem from="1795627903583" duration="16000" />
-      <workItem from="1795628786234" duration="1351000" />
+      <workItem from="1795628786234" duration="3093000" />
     </task>
     <task id="LOCAL-00001" summary="...">
       <option name="closed" value="true" />
@@ -125,7 +129,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795382812545</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="added dataset">
+      <option name="closed" value="true" />
+      <created>1795630324019</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1795630324019</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -145,18 +157,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="..." />
     <MESSAGE value="project initialised" />
-    <option name="LAST_COMMIT_MESSAGE" value="project initialised" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/why_flagged.py</url>
-          <line>5</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
+    <MESSAGE value="added dataset" />
+    <option name="LAST_COMMIT_MESSAGE" value="added dataset" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/fake_job_listing_detector$clean.coverage" NAME="clean Coverage Results" MODIFIED="1795426674220" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
