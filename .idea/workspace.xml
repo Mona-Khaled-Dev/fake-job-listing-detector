@@ -4,10 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="62cc51bb-1764-498d-a4eb-8f84027e27f8" name="Changes" comment="adjusted files">
-      <change beforePath="$PROJECT_DIR$/src/predict.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/train.py" beforeDir="false" />
+    <list default="true" id="62cc51bb-1764-498d-a4eb-8f84027e27f8" name="Changes" comment="adjusted files... again">
+      <change afterPath="$PROJECT_DIR$/data/processed/x_test.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/processed/x_train.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/processed/y_test.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/data/processed/y_train.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/decision_tree/train.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/decision_tree/train.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/naive_bayes/train.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/naive_bayes/train.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/clean.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/clean.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -61,6 +66,15 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\dev\projects\fake-job-listing-detector\models\decision_tree" />
+      <recent name="C:\dev\projects\fake-job-listing-detector\models\naive_bayes" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\dev\projects\fake-job-listing-detector\models" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="clean" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="fake-job-listing-detector" />
@@ -109,7 +123,7 @@
       <workItem from="1795376460507" duration="467000" />
       <workItem from="1795377007661" duration="5157000" />
       <workItem from="1795627903583" duration="16000" />
-      <workItem from="1795628786234" duration="3505000" />
+      <workItem from="1795628786234" duration="7321000" />
     </task>
     <task id="LOCAL-00001" summary="...">
       <option name="closed" value="true" />
@@ -151,7 +165,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795632166413</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="adjusted files... again">
+      <option name="closed" value="true" />
+      <created>1795632514079</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1795632514079</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -174,9 +196,10 @@
     <MESSAGE value="added dataset" />
     <MESSAGE value="removed extra files" />
     <MESSAGE value="adjusted files" />
-    <option name="LAST_COMMIT_MESSAGE" value="adjusted files" />
+    <MESSAGE value="adjusted files... again" />
+    <option name="LAST_COMMIT_MESSAGE" value="adjusted files... again" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/fake_job_listing_detector$clean.coverage" NAME="clean Coverage Results" MODIFIED="1795426674220" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
+    <SUITE FILE_PATH="coverage/fake_job_listing_detector$clean.coverage" NAME="clean Coverage Results" MODIFIED="1795682218563" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
   </component>
 </project>
