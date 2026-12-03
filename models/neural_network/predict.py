@@ -1,7 +1,12 @@
 import os
-import pandas as pd
+import sys
 import joblib
 from scipy.sparse import hstack
+
+project_folder = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.append(project_folder)
+
+from src.clean_job import clean_job
 
 
 this_folder = os.path.dirname(os.path.abspath(__file__))
@@ -13,32 +18,6 @@ category_encoder = joblib.load(os.path.join(this_folder, 'category_encoder.jobli
 category_columns = ['employment_type', 'required_experience', 'required_education',
                     'industry', 'function', 'country']
 binary_columns = ['telecommuting', 'has_company_logo', 'has_questions', 'has_company_profile']
-
-
-def clean_job(job):
-    company_profile = job.get('company_profile') or ''
-
-    text = ((job.get('title') or '') + ' ' + company_profile + ' '
-            + (job.get('description') or '') + ' ' + (job.get('requirements') or '') + ' '
-            + (job.get('benefits') or ''))
-
-    location = job.get('location') or 'Unknown'
-    country = location.split(',')[0]
-
-    cleaned_job = {
-        'telecommuting': job.get('telecommuting') or 0,
-        'has_company_logo': job.get('has_company_logo') or 0,
-        'has_questions': job.get('has_questions') or 0,
-        'has_company_profile': 1 if company_profile != '' else 0,
-        'employment_type': job.get('employment_type') or 'Unknown',
-        'required_experience': job.get('required_experience') or 'Unknown',
-        'required_education': job.get('required_education') or 'Unknown',
-        'industry': job.get('industry') or 'Unknown',
-        'function': job.get('function') or 'Unknown',
-        'country': country,
-        'text': text,
-    }
-    return pd.DataFrame([cleaned_job])
 
 
 def predict_job(job):

@@ -4,25 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="62cc51bb-1764-498d-a4eb-8f84027e27f8" name="Changes" comment="cleaned data, and imported it into train files">
-      <change afterPath="$PROJECT_DIR$/models/neural_network/category_encoder.joblib" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/models/neural_network/mlp_model.joblib" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/models/neural_network/predict.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/models/neural_network/test.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/models/neural_network/text_encoder.joblib" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/models/neural_network/train.py" afterDir="false" />
+    <list default="true" id="62cc51bb-1764-498d-a4eb-8f84027e27f8" name="Changes" comment="cleaned data again, and imported it into train files (without the .values).">
+      <change afterPath="$PROJECT_DIR$/run_all.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/clean_job.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/processed/x_test.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/processed/x_test.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/processed/x_train.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/processed/x_train.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/processed/y_test.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/processed/y_test.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/processed/y_train.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/processed/y_train.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/web_app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/web_app.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/decision_tree/predict.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/decision_tree/predict.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/decision_tree/test.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/decision_tree/test.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/decision_tree/train.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/decision_tree/train.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/naive_bayes/predict.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/naive_bayes/predict.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/naive_bayes/test.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/naive_bayes/test.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/naive_bayes/train.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/naive_bayes/train.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/clean.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/clean.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/neural_network/predict.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/neural_network/predict.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -71,6 +64,7 @@
     "Python.predict.executor": "Run",
     "Python.test.executor": "Run",
     "Python.train.executor": "Run",
+    "Python.web_app.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -144,7 +138,7 @@
       <workItem from="1795377007661" duration="5157000" />
       <workItem from="1795627903583" duration="16000" />
       <workItem from="1795628786234" duration="8147000" />
-      <workItem from="1796291816406" duration="2640000" />
+      <workItem from="1796291816406" duration="4818000" />
     </task>
     <task id="LOCAL-00001" summary="...">
       <option name="closed" value="true" />
@@ -202,7 +196,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795682514388</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="cleaned data again, and imported it into train files (without the .values).">
+      <option name="closed" value="true" />
+      <created>1796295555705</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1796295555705</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -227,11 +229,13 @@
     <MESSAGE value="adjusted files" />
     <MESSAGE value="adjusted files... again" />
     <MESSAGE value="cleaned data, and imported it into train files" />
-    <option name="LAST_COMMIT_MESSAGE" value="cleaned data, and imported it into train files" />
+    <MESSAGE value="cleaned data again, and imported it into train files (without the .values)." />
+    <option name="LAST_COMMIT_MESSAGE" value="cleaned data again, and imported it into train files (without the .values)." />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/fake_job_listing_detector$train.coverage" NAME="train Coverage Results" MODIFIED="1796294629524" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models/neural_network" />
     <SUITE FILE_PATH="coverage/fake_job_listing_detector$clean.coverage" NAME="clean Coverage Results" MODIFIED="1796294587370" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
+    <SUITE FILE_PATH="coverage/fake_job_listing_detector$web_app.coverage" NAME="web_app Coverage Results" MODIFIED="1796298203309" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/app" />
     <SUITE FILE_PATH="coverage/fake_job_listing_detector$predict.coverage" NAME="predict Coverage Results" MODIFIED="1796295119076" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models/neural_network" />
     <SUITE FILE_PATH="coverage/fake_job_listing_detector$test.coverage" NAME="test Coverage Results" MODIFIED="1796295019402" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models/neural_network" />
   </component>
