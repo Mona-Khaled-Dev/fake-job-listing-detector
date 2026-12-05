@@ -14,12 +14,14 @@ model_files = {
     'Neural network': 'models.neural_network.predict',
     'Decision tree': 'models.decision_tree.predict',
     'Naive Bayes': 'models.naive_bayes.predict',
+    'K-Means': 'models.k_means.predict',
 }
 
 model_material_icons = {
     'Neural network': ':material/hub:',
     'Decision tree': ':material/account_tree:',
     'Naive Bayes': ':material/bar_chart:',
+    'K-Means': ':material/blur_circular:',
 }
 
 model_svg_icons = {
@@ -36,6 +38,11 @@ model_svg_icons = {
     'Naive Bayes': (
         '<svg class="line-icon" viewBox="0 0 24 24"><path d="M3 21 H21"/><rect x="4.5" y="13" width="4" height="8" rx="1"/>'
         '<rect x="10" y="8" width="4" height="13" rx="1"/><rect x="15.5" y="3.5" width="4" height="17.5" rx="1"/></svg>'),
+    'K-Means': (
+        '<svg class="line-icon" viewBox="0 0 24 24"><path d="M12 6 L6 12 M12 6 L18 12 M6 12 L3.5 19 M6 12 L8.5 19 '
+        'M18 12 L18 19"/><rect x="9.5" y="2.5" width="5" height="4" rx="1"/><circle cx="6" cy="12" r="2.2"/>'
+        '<circle cx="18" cy="12" r="2.2"/><circle cx="3.5" cy="19.5" r="1.8"/><circle cx="8.5" cy="19.5" r="1.8"/>'
+        '<circle cx="18" cy="19.5" r="1.8"/></svg>'),
 }
 
 shield_check_icon = (
@@ -652,7 +659,7 @@ def show_sidebar(ready_models, models_not_ready):
         st.toggle(':material/dark_mode: Dark mode', key='dark_mode')
         st.divider()
         st.markdown('### :material/info: About')
-        st.write('Three machine learning models trained on real job postings check whether a posting is a scam.')
+        st.write('Four machine learning models trained on real job postings check whether a posting is a scam.')
         metric_column_1, metric_column_2 = st.columns(2)
         metric_column_1.metric('Postings', '17,880')
         metric_column_2.metric('Fake', '4.8%')
