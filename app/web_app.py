@@ -21,7 +21,7 @@ model_material_icons = {
     'Neural network': ':material/hub:',
     'Decision tree': ':material/account_tree:',
     'Naive Bayes': ':material/bar_chart:',
-    'K-Means': ':material/blur_circular:',
+    'K-Means': ':material/bubble_chart:',
 }
 
 model_svg_icons = {
@@ -39,10 +39,11 @@ model_svg_icons = {
         '<svg class="line-icon" viewBox="0 0 24 24"><path d="M3 21 H21"/><rect x="4.5" y="13" width="4" height="8" rx="1"/>'
         '<rect x="10" y="8" width="4" height="13" rx="1"/><rect x="15.5" y="3.5" width="4" height="17.5" rx="1"/></svg>'),
     'K-Means': (
-        '<svg class="line-icon" viewBox="0 0 24 24"><path d="M12 6 L6 12 M12 6 L18 12 M6 12 L3.5 19 M6 12 L8.5 19 '
-        'M18 12 L18 19"/><rect x="9.5" y="2.5" width="5" height="4" rx="1"/><circle cx="6" cy="12" r="2.2"/>'
-        '<circle cx="18" cy="12" r="2.2"/><circle cx="3.5" cy="19.5" r="1.8"/><circle cx="8.5" cy="19.5" r="1.8"/>'
-        '<circle cx="18" cy="19.5" r="1.8"/></svg>'),
+        '<svg class="line-icon" viewBox="0 0 24 24">'
+        '<circle cx="7" cy="7" r="2.5"/><circle cx="16" cy="6" r="1.5"/>'
+        '<circle cx="10" cy="15" r="2"/><circle cx="18" cy="16" r="2.5"/>'
+        '<circle cx="5" cy="18" r="1.5"/><circle cx="13" cy="20" r="1.5"/>'
+        '</svg>'),
 }
 
 shield_check_icon = (
@@ -596,7 +597,7 @@ def make_hero_html():
     return ('<div class="hero"><div class="hero-text">'
             '<div class="hero-badge"><span class="hero-badge-dot"></span>Machine learning scam check</div>'
             '<h1>Fake Job Listing <span class="hero-accent">Detector</span></h1>'
-            '<p>Paste a job posting and three machine learning models will check whether it is a scam.</p>'
+            '<p>Paste a job posting and four machine learning models will check whether it is a scam.</p>'
             f'<div class="hero-pills">{model_pills}</div></div>'
             f'{hero_art}</div>')
 
