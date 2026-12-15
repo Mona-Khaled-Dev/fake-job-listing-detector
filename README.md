@@ -53,6 +53,8 @@ Start the web app:
 python app/web_app.py
 ```
 
+To rescore all models after retraining one, run `python compare.py` from the `models` folder. The web app reads its output.
+
 ## Preprocessing (src/clean.py)
 
 1. Drop `job_id`, plus `salary_range` and `department` because most of their values are missing.
@@ -70,7 +72,7 @@ The models turn `text` into numbers with TF-IDF and the categories with one-hot 
 |---|---|---|
 | Decision tree | text + categories + yes/no flags | grid search over depth, split and leaf size, 3-fold CV |
 | Neural network (MLP) | text + categories + yes/no flags | hidden layer sizes, 3-fold CV |
-| Naive Bayes (multinomial) | text only | none yet |
+| Naive Bayes (multinomial) | text only (single words and word pairs) | none yet |
 | K-Means (2 clusters) | text only | none yet (unsupervised) |
 
 ## Results
@@ -87,15 +89,17 @@ From `models/compare.py` on the same test set (3,518 postings):
 
 Only about 5% of postings are fake, so a model that always says "real" is already 95% accurate. That is why F1 and ROC AUC matter more than accuracy here. The neural network does best. Naive Bayes catches the most fake postings (highest recall) but also flags many real ones.
 
-Known limitation: K-Means currently trains on `clean_data.csv`, which includes the test rows, so its score is not a fair test yet.
+K-Means currently trains on data that includes the test rows, so its score is not a fair test yet.
 
 ## Web app
 
-`app/web_app.py` has three tabs:
+Start it with `python app/web_app.py`. It opens in the browser with three tabs:
 
-- **Check a job**: fill in a posting (or load an example) and every trained model gives its verdict and its chance of fake, plus common warning signs.
-- **Data charts**: fake rate by yes/no signal, employment type and country, and missing values per column.
-- **Model comparison**: the table from `models/comparison.csv` and an F1 chart.
+- **Check a job**: fill in a posting (or load the scam or real example). Every trained model gives its verdict and its chance of fake, the majority decides the overall verdict, and common warning signs are listed (for example no company profile or no logo).
+- **Data charts**: total postings and the fake share, then the fake rate by warning sign, by employment type and by country (bars above the 4.8% average are red), and the missing values per column, with the columns clean.py drops marked.
+- **Model comparison**: the scores from `models/comparison.csv` in one table with the best score per column marked, the best model by F1, an F1 chart, and what each metric means.
+
+The sidebar has a light/dark mode switch, which keeps you on the tab you were on. A model whose `.joblib` files are missing shows as "not ready" and is skipped, so the app runs even before every model is trained.
 
 ## References
 

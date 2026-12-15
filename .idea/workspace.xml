@@ -4,25 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="62cc51bb-1764-498d-a4eb-8f84027e27f8" name="Changes" comment="...">
-      <change afterPath="$PROJECT_DIR$/data/processed/clean_data.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/models/compare.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/models/comparison.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/models/naive_bayes/nb_model.joblib" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/models/naive_bayes/nb_vectorizer.joblib" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/fake-job-listing-detector.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/fake-job-listing-detector.iml" afterDir="false" />
+    <list default="true" id="62cc51bb-1764-498d-a4eb-8f84027e27f8" name="Changes" comment="added compare.py and two tabs to the ui for charts and tables">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/web_app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/web_app.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/decision_tree/category_encoder.joblib" beforeDir="false" afterPath="$PROJECT_DIR$/models/decision_tree/category_encoder.joblib" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/decision_tree/model.joblib" beforeDir="false" afterPath="$PROJECT_DIR$/models/decision_tree/model.joblib" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/decision_tree/text_encoder.joblib" beforeDir="false" afterPath="$PROJECT_DIR$/models/decision_tree/text_encoder.joblib" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/k_means/kmeans_model.joblib" beforeDir="false" afterPath="$PROJECT_DIR$/models/k_means/kmeans_model.joblib" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/k_means/kmeans_vectorizer.joblib" beforeDir="false" afterPath="$PROJECT_DIR$/models/k_means/kmeans_vectorizer.joblib" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/neural_network/category_encoder.joblib" beforeDir="false" afterPath="$PROJECT_DIR$/models/neural_network/category_encoder.joblib" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/neural_network/mlp_model.joblib" beforeDir="false" afterPath="$PROJECT_DIR$/models/neural_network/mlp_model.joblib" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/neural_network/text_encoder.joblib" beforeDir="false" afterPath="$PROJECT_DIR$/models/neural_network/text_encoder.joblib" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/run_all.py" beforeDir="false" afterPath="$PROJECT_DIR$/run_all.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -151,7 +135,7 @@
       <workItem from="1796413820218" duration="692000" />
       <workItem from="1796415392331" duration="4604000" />
       <workItem from="1796980949812" duration="13000" />
-      <workItem from="1797362916475" duration="2012000" />
+      <workItem from="1797362916475" duration="3404000" />
     </task>
     <task id="LOCAL-00001" summary="...">
       <option name="closed" value="true" />
@@ -233,7 +217,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796415837786</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="added compare.py and two tabs to the ui for charts and tables">
+      <option name="closed" value="true" />
+      <created>1797365109534</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1797365109534</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -260,7 +252,8 @@
     <MESSAGE value="cleaned data again, and imported it into train files (without the .values)." />
     <MESSAGE value="done. finally." />
     <MESSAGE value="..." />
-    <option name="LAST_COMMIT_MESSAGE" value="..." />
+    <MESSAGE value="added compare.py and two tabs to the ui for charts and tables" />
+    <option name="LAST_COMMIT_MESSAGE" value="added compare.py and two tabs to the ui for charts and tables" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/fake_job_listing_detector$train.coverage" NAME="train Coverage Results" MODIFIED="1796414331336" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/models/decision_tree" />
