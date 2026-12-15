@@ -2,6 +2,7 @@ import os
 import sys
 import time
 import importlib
+import pandas as pd
 import streamlit as st
 from streamlit import runtime
 from streamlit.web import cli as streamlit_cli
@@ -447,6 +448,96 @@ page_style = """
 }
 .warning-chip { background: var(--warning-background); border-left: 5px solid #f97316; color: var(--warning-text); }
 .no-warning-chip { background: var(--no-warning-background); border-left: 5px solid #10b981; color: var(--no-warning-text); }
+
+@keyframes growBar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+.chart-card {
+    background: var(--box-background);
+    border: 1px solid var(--box-border);
+    border-radius: 18px;
+    padding: 20px 22px 16px 22px;
+    margin-bottom: 22px;
+    animation: slideUp 0.6s ease both;
+    transition: box-shadow 0.25s ease;
+}
+.chart-card:hover { box-shadow: 0 14px 32px -18px rgba(13, 148, 136, 0.55); }
+.chart-card .section-title { color: var(--card-text); }
+.chart-subtitle { color: var(--muted-text); font-size: 0.9rem; margin: -6px 0 14px 34px; }
+.bar-row { display: grid; grid-template-columns: 160px 1fr 60px; align-items: center; gap: 12px; margin: 10px 0; }
+.bar-label { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--card-text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-label .line-icon { width: 18px; height: 18px; color: var(--icon-color); flex-shrink: 0; }
+.bar-track { position: relative; height: 12px; border-radius: 999px; background: var(--ring-track); }
+.bar-fill { height: 100%; border-radius: 999px; background: var(--icon-color); transform-origin: left;
+    animation: growBar 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.bar-fill.above { background: #ef4444; }
+.bar-fill.dropped { background: var(--muted-text); opacity: 0.55; }
+.bar-average { position: absolute; top: -5px; bottom: -5px; width: 2px; border-radius: 2px;
+    background: var(--card-text); opacity: 0.45; }
+.bar-value { text-align: right; font-weight: 700; font-size: 0.9rem; color: var(--card-text);
+    font-variant-numeric: tabular-nums; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; padding-top: 12px;
+    border-top: 1px dashed var(--box-border); font-size: 0.8rem; color: var(--muted-text); }
+.legend-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 6px; vertical-align: -1px; }
+.legend-line { display: inline-block; width: 2px; height: 13px; margin-right: 6px; vertical-align: -2px;
+    background: var(--card-text); opacity: 0.45; }
+
+.stat-card {
+    background: var(--card-background);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 12px 28px -18px rgba(15, 23, 42, 0.45);
+    animation: slideUp 0.6s ease both;
+    transition: transform 0.2s ease;
+}
+.stat-card:hover { transform: translateY(-4px); }
+.stat-icon { width: 50px; height: 50px; border-radius: 14px; flex-shrink: 0; display: flex; align-items: center;
+    justify-content: center; background: rgba(13, 148, 136, 0.12); color: var(--icon-color); }
+.stat-icon.red { background: rgba(239, 68, 68, 0.12); color: #ef4444; }
+.stat-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round; }
+.stat-number { font-size: 1.9rem; font-weight: 800; line-height: 1.1; color: var(--card-text); }
+.stat-caption { font-size: 0.85rem; color: var(--muted-text); }
+
+.info-chip { display: flex; align-items: center; gap: 12px; border-radius: 12px; padding: 12px 16px; margin: 0 0 22px 0;
+    background: var(--no-warning-background); border-left: 5px solid #0d9488; color: var(--no-warning-text);
+    animation: slideUp 0.5s ease both; }
+
+.compare-table { width: 100%; border-collapse: collapse !important; border: none !important; font-size: 0.95rem; }
+.compare-table th, .compare-table td { border: none !important; background: transparent !important; }
+.compare-table th { text-align: right; padding: 0 14px 12px 14px !important; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text) !important;
+    border-bottom: 1px solid var(--box-border) !important; }
+.compare-table td { text-align: right; padding: 13px 14px !important; color: var(--card-text) !important;
+    border-bottom: 1px solid var(--box-border) !important; font-variant-numeric: tabular-nums; }
+.compare-table th:first-child, .compare-table td:first-child { text-align: left; }
+.compare-table tr:last-child td { border-bottom: none !important; }
+.compare-table tbody tr { animation: slideUp 0.5s ease both; }
+.compare-table tbody tr:hover td { background: rgba(13, 148, 136, 0.06) !important; }
+.model-cell { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.model-cell .line-icon { width: 20px; height: 20px; color: var(--icon-color); }
+.mini-track { width: 100%; max-width: 110px; height: 5px; margin: 7px 0 0 auto; border-radius: 999px;
+    background: var(--ring-track); overflow: hidden; }
+.mini-fill { height: 100%; border-radius: 999px; background: var(--icon-color); transform-origin: left;
+    animation: growBar 1s ease both; }
+.best-value { color: var(--icon-color); font-weight: 800; }
+.best-badge { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px; font-size: 0.68rem;
+    font-weight: 800; letter-spacing: 0.04em; color: #ffffff; background: #0d9488; vertical-align: 1px; }
+.baseline-row td { color: var(--muted-text) !important; font-style: italic; }
+.baseline-row .mini-fill { background: var(--muted-text); }
+.verdict.winner { animation: popIn 0.6s ease both; }
+
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.metric-chip { background: var(--box-background); border: 1px solid var(--box-border); border-radius: 14px;
+    padding: 14px 16px; font-size: 0.88rem; color: var(--muted-text); animation: slideUp 0.5s ease both; }
+.metric-chip b { display: block; margin-bottom: 4px; font-size: 0.98rem; color: var(--card-text); }
 </style>
 """
 
@@ -755,6 +846,233 @@ def show_results(results, warning_signs):
     st.caption('These numbers come from the dataset. On average, 4.8% of postings are fake.')
 
 
+@st.cache_data
+def load_raw_data():
+    return pd.read_csv(os.path.join(project_folder, 'data', 'raw', 'fake_job_postings.csv'))
+
+
+bar_chart_icon = (
+    '<svg class="title-icon" viewBox="0 0 24 24"><path d="M4 20 H20"/><path d="M7 16 V11 M12 16 V6 M17 16 V9"/></svg>')
+
+globe_icon = (
+    '<svg class="title-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/>'
+    '<path d="M3 12 H21 M12 3 C9 6 9 18 12 21 M12 3 C15 6 15 18 12 21"/></svg>')
+
+missing_icon = (
+    '<svg class="title-icon" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/>'
+    '<path d="M3.5 9.5 H20.5 M3.5 15 H20.5 M9.5 4 V20" /><path d="M13 11.5 L17 13.5" /></svg>')
+
+trophy_icon = (
+    '<svg class="title-icon" viewBox="0 0 24 24"><path d="M8 4 H16 V9 C16 11.5 14.2 13 12 13 C9.8 13 8 11.5 8 9 Z"/>'
+    '<path d="M8 6 H5 C5 8.5 6.2 9.8 8.2 10 M16 6 H19 C19 8.5 17.8 9.8 15.8 10 M12 13 V17 M8.5 20 H15.5 M9.5 17 H14.5 V20"/></svg>')
+
+postings_stat_icon = (
+    '<svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7.5 H16 M8 11.5 H16 M8 15.5 H13"/></svg>')
+
+fake_stat_icon = (
+    '<svg viewBox="0 0 24 24"><path d="M12 3 L22 20 H2 Z"/><path d="M12 9.5 V14"/><circle cx="12" cy="17" r="0.9"/></svg>')
+
+share_stat_icon = (
+    '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3 V12 L18.5 18"/></svg>')
+
+
+def fake_rate_rows(dataset, column, minimum_postings=0):
+    groups = dataset.groupby(column)['fraudulent'].agg(['mean', 'count']).reset_index()
+    groups = groups[groups['count'] >= minimum_postings]
+    rows = []
+    for _, group in groups.iterrows():
+        rows.append((str(group[column]), group['mean'] * 100, int(group['count'])))
+    return sorted(rows, key=lambda row: row[1], reverse=True)
+
+
+def make_stat_card_html(icon, number, caption, color_class, card_number):
+    return (f'<div class="stat-card" style="animation-delay: {card_number * 0.1}s">'
+            f'<div class="stat-icon {color_class}">{icon}</div>'
+            f'<div><div class="stat-number">{number}</div><div class="stat-caption">{caption}</div></div></div>')
+
+
+def make_fake_rate_chart_html(title, subtitle, icon, rows, average_rate, card_number):
+    highest = max(row[1] for row in rows + [('', average_rate, 0)]) * 1.08
+    html = (f'<div class="chart-card" style="animation-delay: {card_number * 0.1}s">'
+            f'<div class="section-title">{icon}{title}</div><div class="chart-subtitle">{subtitle}</div>')
+    for row_number, (label, rate, postings) in enumerate(rows):
+        if rate > average_rate:
+            fill_class = 'above'
+        else:
+            fill_class = ''
+        html += (f'<div class="bar-row" title="{label}: {rate:.1f}% fake ({postings:,} postings)">'
+                 f'<div class="bar-label">{label}</div>'
+                 f'<div class="bar-track"><div class="bar-fill {fill_class}" style="width: {rate / highest * 100:.1f}%; '
+                 f'animation-delay: {0.2 + row_number * 0.06:.2f}s"></div>'
+                 f'<div class="bar-average" style="left: {average_rate / highest * 100:.1f}%"></div></div>'
+                 f'<div class="bar-value">{rate:.1f}%</div></div>')
+    html += ('<div class="chart-legend">'
+             '<span><span class="legend-swatch" style="background: #ef4444"></span>Above average</span>'
+             '<span><span class="legend-swatch" style="background: var(--icon-color)"></span>Below average</span>'
+             f'<span><span class="legend-line"></span>Average fake rate ({average_rate:.1f}%)</span></div></div>')
+    return html
+
+
+def make_missing_chart_html(dataset, card_number):
+    dropped_columns = ['salary_range', 'department']
+    missing = (dataset.isna().mean() * 100).sort_values(ascending=False)
+    missing = missing[missing > 0]
+    html = (f'<div class="chart-card" style="animation-delay: {card_number * 0.1}s">'
+            f'<div class="section-title">{missing_icon}Missing values per column</div>'
+            '<div class="chart-subtitle">Share of postings where the column is empty</div>')
+    for row_number, (column, percent) in enumerate(missing.items()):
+        if column in dropped_columns:
+            fill_class, action = 'dropped', 'dropped by clean.py'
+        else:
+            fill_class, action = '', 'filled by clean.py'
+        html += (f'<div class="bar-row" title="{column}: {percent:.1f}% missing, {action}">'
+                 f'<div class="bar-label">{column}</div>'
+                 f'<div class="bar-track"><div class="bar-fill {fill_class}" style="width: {percent:.1f}%; '
+                 f'animation-delay: {0.2 + row_number * 0.05:.2f}s"></div></div>'
+                 f'<div class="bar-value">{percent:.0f}%</div></div>')
+    html += ('<div class="chart-legend">'
+             '<span><span class="legend-swatch" style="background: var(--icon-color)"></span>Filled with "Unknown" or empty text</span>'
+             '<span><span class="legend-swatch" style="background: var(--muted-text); opacity: 0.55"></span>'
+             'Dropped by clean.py (mostly empty)</span></div></div>')
+    return html
+
+
+def show_data_charts():
+    raw_file = os.path.join(project_folder, 'data', 'raw', 'fake_job_postings.csv')
+    if not os.path.exists(raw_file):
+        st.warning('data/raw/fake_job_postings.csv was not found.', icon=':material/folder_off:')
+        return
+
+    dataset = load_raw_data()
+    number_of_fake = int(dataset['fraudulent'].sum())
+    average_rate = number_of_fake / len(dataset) * 100
+
+    stat_columns = st.columns(3)
+    stat_columns[0].markdown(make_stat_card_html(postings_stat_icon, f'{len(dataset):,}', 'job postings', '', 0),
+                             unsafe_allow_html=True)
+    stat_columns[1].markdown(make_stat_card_html(fake_stat_icon, f'{number_of_fake:,}', 'fake postings', 'red', 1),
+                             unsafe_allow_html=True)
+    stat_columns[2].markdown(make_stat_card_html(share_stat_icon, f'{average_rate:.1f}%', 'of postings are fake', '', 2),
+                             unsafe_allow_html=True)
+    st.markdown(f'<div class="info-chip">{all_clear_icon}<div>Only about 1 in 20 postings is fake, so a model that '
+                'always says "real" is already about 95% accurate. That is why the model comparison uses F1 and '
+                'ROC AUC, not only accuracy.</div></div>', unsafe_allow_html=True)
+
+    signals = pd.DataFrame({
+        'profile': dataset['company_profile'].notna().map({True: 'Has company profile', False: 'No company profile'}),
+        'logo': dataset['has_company_logo'].map({1: 'Has company logo', 0: 'No company logo'}),
+        'questions': dataset['has_questions'].map({1: 'Has questions', 0: 'No questions'}),
+        'remote': dataset['telecommuting'].map({1: 'Remote job', 0: 'On-site job'}),
+        'fraudulent': dataset['fraudulent'],
+    })
+    signal_rows = []
+    for column in ['profile', 'logo', 'questions', 'remote']:
+        signal_rows += fake_rate_rows(signals, column)
+    signal_rows = sorted(signal_rows, key=lambda row: row[1], reverse=True)
+
+    employment_rows = fake_rate_rows(dataset.fillna({'employment_type': 'Not given'}), 'employment_type')
+
+    countries = pd.DataFrame({'country': dataset['location'].fillna('Not given').str.split(',').str[0],
+                              'fraudulent': dataset['fraudulent']})
+    country_rows = fake_rate_rows(countries, 'country', minimum_postings=100)[:8]
+
+    left_column, right_column = st.columns(2, gap='medium')
+    with left_column:
+        st.markdown(make_fake_rate_chart_html('Fake rate by warning sign',
+                                              'Postings without a company profile or logo are fake far more often',
+                                              bar_chart_icon, signal_rows, average_rate, 0), unsafe_allow_html=True)
+        st.markdown(make_fake_rate_chart_html('Fake rate by country',
+                                              'Countries with at least 100 postings, highest 8',
+                                              globe_icon, country_rows, average_rate, 2), unsafe_allow_html=True)
+    with right_column:
+        st.markdown(make_fake_rate_chart_html('Fake rate by employment type',
+                                              'Part-time postings are fake most often',
+                                              bar_chart_icon, employment_rows, average_rate, 1), unsafe_allow_html=True)
+        st.markdown(make_missing_chart_html(dataset, 3), unsafe_allow_html=True)
+
+
+def make_comparison_table_html(comparison):
+    metric_columns = ['accuracy', 'precision', 'recall', 'f1', 'roc_auc']
+    metric_names = ['Accuracy', 'Precision', 'Recall', 'F1', 'ROC AUC']
+    real_models = comparison[~comparison['model'].str.contains('baseline')]
+
+    html = '<div class="chart-card"><table class="compare-table"><thead><tr><th>Model</th>'
+    for name in metric_names:
+        html += f'<th>{name}</th>'
+    html += '</tr></thead><tbody>'
+
+    for row_number, (_, row) in enumerate(comparison.iterrows()):
+        is_baseline = 'baseline' in row['model']
+        if is_baseline:
+            html += f'<tr class="baseline-row" style="animation-delay: {row_number * 0.08}s">'
+            icon = ''
+        else:
+            html += f'<tr style="animation-delay: {row_number * 0.08}s">'
+            icon = model_svg_icons.get(row['model'], '')
+        html += f'<td><div class="model-cell">{icon}{row["model"]}</div></td>'
+        for column in metric_columns:
+            value = row[column]
+            if not is_baseline and value == real_models[column].max():
+                value_html = f'<span class="best-badge">BEST</span><span class="best-value">{value:.3f}</span>'
+            else:
+                value_html = f'{value:.3f}'
+            html += (f'<td>{value_html}<div class="mini-track"><div class="mini-fill" '
+                     f'style="width: {value * 100:.1f}%; animation-delay: {0.3 + row_number * 0.08:.2f}s"></div>'
+                     f'</div></td>')
+        html += '</tr>'
+    html += '</tbody></table></div>'
+    return html
+
+
+def make_f1_chart_html(real_models):
+    html = (f'<div class="chart-card"><div class="section-title">{bar_chart_icon}F1 score per model</div>'
+            '<div class="chart-subtitle">Balances precision and recall for fake postings. Higher is better.</div>')
+    for row_number, (_, row) in enumerate(real_models.sort_values('f1', ascending=False).iterrows()):
+        icon = model_svg_icons.get(row['model'], '')
+        html += (f'<div class="bar-row" title="{row["model"]}: F1 {row["f1"]:.3f}">'
+                 f'<div class="bar-label">{icon}{row["model"]}</div>'
+                 f'<div class="bar-track"><div class="bar-fill" style="width: {row["f1"] * 100:.1f}%; '
+                 f'animation-delay: {0.2 + row_number * 0.08:.2f}s"></div></div>'
+                 f'<div class="bar-value">{row["f1"]:.3f}</div></div>')
+    html += '</div>'
+    return html
+
+
+def show_model_comparison():
+    comparison_file = os.path.join(project_folder, 'models', 'comparison.csv')
+    if not os.path.exists(comparison_file):
+        st.warning('models/comparison.csv was not found. Run compare.py in the models folder '
+                   '(or run_all.py) first.', icon=':material/hourglass_empty:')
+        return
+
+    comparison = pd.read_csv(comparison_file)
+    real_models = comparison[~comparison['model'].str.contains('baseline')]
+    best_model = real_models.sort_values('f1', ascending=False).iloc[0]
+
+    st.markdown(f'<div class="verdict real winner"><div class="verdict-icon">{shield_check_icon}</div>'
+                f'<div><div class="verdict-title">{best_model["model"]} is the best model</div>'
+                f'<div class="verdict-subtitle">Highest F1 ({best_model["f1"]:.3f}) on the same test set: '
+                'the 20% of postings that clean.py kept aside.</div></div></div>', unsafe_allow_html=True)
+
+    st.markdown(f'<div class="section-title">{trophy_icon}All models side by side</div>', unsafe_allow_html=True)
+    comparison = pd.concat([real_models.sort_values('f1', ascending=False),
+                            comparison[comparison['model'].str.contains('baseline')]])
+    st.markdown(make_comparison_table_html(comparison), unsafe_allow_html=True)
+
+    left_column, right_column = st.columns([3, 2], gap='medium')
+    with left_column:
+        st.markdown(make_f1_chart_html(real_models), unsafe_allow_html=True)
+    with right_column:
+        st.markdown('<div class="metric-grid">'
+                    '<div class="metric-chip"><b>Accuracy</b>Share of all postings labelled correctly. '
+                    'Saying "real" every time already gets 95%.</div>'
+                    '<div class="metric-chip"><b>Precision</b>Of the postings called fake, how many really are.</div>'
+                    '<div class="metric-chip"><b>Recall</b>Of the really fake postings, how many are caught.</div>'
+                    '<div class="metric-chip"><b>ROC AUC</b>How well fake postings are ranked above real ones. '
+                    '0.5 is guessing, 1 is perfect.</div>'
+                    '</div>', unsafe_allow_html=True)
+
+
 def show_app():
     st.set_page_config(page_title='Fake Job Detector', page_icon=':material/shield:', layout='wide')
     st.markdown(page_style, unsafe_allow_html=True)
@@ -769,19 +1087,30 @@ def show_app():
 
     st.markdown(make_hero_html(), unsafe_allow_html=True)
 
-    show_form()
+    check_tab, data_tab, comparison_tab = st.tabs([':material/search: Check a job',
+                                                   ':material/insights: Data charts',
+                                                   ':material/leaderboard: Model comparison'], key='current_tab')
 
-    st.write('')
-    if st.button('Check this job', icon=':material/search:', type='primary', width='stretch'):
-        job = get_job_from_form()
-        results = run_all_models(job, ready_models)
-        st.session_state['results'] = (results, find_warning_signs(job))
-        if len(results) > 0:
-            st.toast('Analysis complete', icon=':material/task_alt:')
+    with check_tab:
+        show_form()
 
-    if st.session_state['results'] is not None:
-        results, warning_signs = st.session_state['results']
-        show_results(results, warning_signs)
+        st.write('')
+        if st.button('Check this job', icon=':material/search:', type='primary', width='stretch'):
+            job = get_job_from_form()
+            results = run_all_models(job, ready_models)
+            st.session_state['results'] = (results, find_warning_signs(job))
+            if len(results) > 0:
+                st.toast('Analysis complete', icon=':material/task_alt:')
+
+        if st.session_state['results'] is not None:
+            results, warning_signs = st.session_state['results']
+            show_results(results, warning_signs)
+
+    with data_tab:
+        show_data_charts()
+
+    with comparison_tab:
+        show_model_comparison()
 
 
 if __name__ == '__main__':

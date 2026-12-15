@@ -10,11 +10,11 @@ steps = [
     ('models/decision_tree', 'test.py'),
     ('models/k_means', 'train.py'),
     ('models/k_means', 'test.py'),
-    ('models/naive_bayes', 'test.py'),
     ('models/naive_bayes', 'train.py'),
     ('models/naive_bayes', 'test.py'),
     ('models/neural_network', 'train.py'),
     ('models/neural_network', 'test.py'),
+    ('models', 'compare.py'),
 ]
 
 finished_steps = []
