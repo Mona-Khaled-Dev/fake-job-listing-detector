@@ -3,7 +3,7 @@ import joblib
 from scipy.sparse import hstack
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score
 
-# All four models are tested on the same test set from clean.py
+# All three models are tested on the same test set from clean.py
 x_test = pd.read_csv('../data/processed/x_test.csv')
 y_test = pd.read_csv('../data/processed/y_test.csv')['fraudulent'].values
 x_test['text'] = x_test['text'].fillna('')
@@ -15,7 +15,6 @@ binary_columns = ['telecommuting', 'has_company_logo', 'has_questions', 'has_com
 
 rows = []
 
-
 def add_row(model_name, y_pred, probability_fake):
     rows.append({
         'model': model_name,
@@ -25,7 +24,6 @@ def add_row(model_name, y_pred, probability_fake):
         'f1': round(f1_score(y_test, y_pred), 3),
         'roc_auc': round(roc_auc_score(y_test, probability_fake), 3),
     })
-
 
 # Decision tree and neural network: text + categories + yes/no columns, like their test.py
 for model_name, folder, model_file in [('Decision tree', 'decision_tree', 'model.joblib'),
@@ -39,27 +37,15 @@ for model_name, folder, model_file in [('Decision tree', 'decision_tree', 'model
                              x_test[binary_columns].values], format='csr')
     add_row(model_name, model.predict(x_test_encoded), model.predict_proba(x_test_encoded)[:, 1])
 
-
 # Naive Bayes: text only, like its test.py
 naive_bayes = joblib.load('naive_bayes/nb_model.joblib')
 nb_vectorizer = joblib.load('naive_bayes/nb_vectorizer.joblib')
 x_test_vec = nb_vectorizer.transform(x_test['text'])
 add_row('Naive Bayes', naive_bayes.predict(x_test_vec), naive_bayes.predict_proba(x_test_vec)[:, 1])
 
-
-# K-Means: text only. Cluster 1 means fake, the same as k_means/predict.py
-kmeans = joblib.load('k_means/kmeans_model.joblib')
-kmeans_vectorizer = joblib.load('k_means/kmeans_vectorizer.joblib')
-x_test_vec = kmeans_vectorizer.transform(x_test['text'])
-distances = kmeans.transform(x_test_vec)
-probability_fake = distances[:, 0] / (distances[:, 0] + distances[:, 1])
-add_row('K-Means', kmeans.predict(x_test_vec), probability_fake)
-
-
 # Baseline to beat: always say "real"
 always_real = [0] * len(y_test)
 add_row('Always real (baseline)', always_real, always_real)
-
 
 comparison = pd.DataFrame(rows)
 print(comparison.to_string(index=False))

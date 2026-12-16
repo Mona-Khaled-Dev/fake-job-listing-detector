@@ -86,8 +86,6 @@ From `models/compare.py` on the same test set (3,518 postings):
 
 Only about 5% of postings are fake, so a model that always says "real" is already 95% accurate. That is why F1 and ROC AUC matter more than accuracy here. The neural network does best. Naive Bayes catches the most fake postings (highest recall) but also flags many real ones.
 
-K-Means currently trains on data that includes the test rows, so its score is not a fair test yet.
-
 ## Web app
 
 Start it with `python app/web_app.py`. It opens in the browser with three tabs:

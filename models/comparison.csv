@@ -2,5 +2,4 @@ model,accuracy,precision,recall,f1,roc_auc
 Decision tree,0.969,0.674,0.702,0.688,0.842
 Neural network,0.983,0.878,0.754,0.811,0.985
 Naive Bayes,0.84,0.21,0.83,0.335,0.93
-K-Means,0.837,0.144,0.474,0.221,0.73
 Always real (baseline),0.951,0.0,0.0,0.0,0.5
