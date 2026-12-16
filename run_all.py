@@ -8,8 +8,6 @@ steps = [
     ('src', 'clean.py'),
     ('models/decision_tree', 'train.py'),
     ('models/decision_tree', 'test.py'),
-    ('models/k_means', 'train.py'),
-    ('models/k_means', 'test.py'),
     ('models/naive_bayes', 'train.py'),
     ('models/naive_bayes', 'test.py'),
     ('models/neural_network', 'train.py'),

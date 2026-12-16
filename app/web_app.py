@@ -10,19 +10,16 @@ from streamlit.web import cli as streamlit_cli
 project_folder = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(project_folder)
 
-
 model_files = {
     'Neural network': 'models.neural_network.predict',
     'Decision tree': 'models.decision_tree.predict',
     'Naive Bayes': 'models.naive_bayes.predict',
-    'K-Means': 'models.k_means.predict',
 }
 
 model_material_icons = {
     'Neural network': ':material/hub:',
     'Decision tree': ':material/account_tree:',
     'Naive Bayes': ':material/bar_chart:',
-    'K-Means': ':material/bubble_chart:',
 }
 
 model_svg_icons = {
@@ -39,12 +36,6 @@ model_svg_icons = {
     'Naive Bayes': (
         '<svg class="line-icon" viewBox="0 0 24 24"><path d="M3 21 H21"/><rect x="4.5" y="13" width="4" height="8" rx="1"/>'
         '<rect x="10" y="8" width="4" height="13" rx="1"/><rect x="15.5" y="3.5" width="4" height="17.5" rx="1"/></svg>'),
-    'K-Means': (
-        '<svg class="line-icon" viewBox="0 0 24 24">'
-        '<circle cx="7" cy="7" r="2.5"/><circle cx="16" cy="6" r="1.5"/>'
-        '<circle cx="10" cy="15" r="2"/><circle cx="18" cy="16" r="2.5"/>'
-        '<circle cx="5" cy="18" r="1.5"/><circle cx="13" cy="20" r="1.5"/>'
-        '</svg>'),
 }
 
 shield_check_icon = (
@@ -751,7 +742,7 @@ def show_sidebar(ready_models, models_not_ready):
         st.toggle(':material/dark_mode: Dark mode', key='dark_mode')
         st.divider()
         st.markdown('### :material/info: About')
-        st.write('Four machine learning models trained on real job postings check whether a posting is a scam.')
+        st.write('Three machine learning models trained on real job postings check whether a posting is a scam.')
         metric_column_1, metric_column_2 = st.columns(2)
         metric_column_1.metric('Postings', '17,880')
         metric_column_2.metric('Fake', '4.8%')
@@ -770,7 +761,6 @@ def show_sidebar(ready_models, models_not_ready):
         st.write('2. It is cleaned like the training data')
         st.write('3. Every ready model makes a prediction')
         st.write('4. The majority decides the verdict')
-
 
 def show_form():
     example_column_1, example_column_2, example_column_3, _ = st.columns([1, 1, 1, 1])
@@ -813,7 +803,6 @@ def show_form():
             st.progress(filled_fields / total_fields,
                         text=f'Posting completeness: {filled_fields} of {total_fields} fields filled')
 
-
 def show_results(results, warning_signs):
     st.markdown('## :material/fact_check: Results')
 
@@ -845,11 +834,9 @@ def show_results(results, warning_signs):
                     f'{warning_icon}<div>{sign}</div></div>', unsafe_allow_html=True)
     st.caption('These numbers come from the dataset. On average, 4.8% of postings are fake.')
 
-
 @st.cache_data
 def load_raw_data():
     return pd.read_csv(os.path.join(project_folder, 'data', 'raw', 'fake_job_postings.csv'))
-
 
 bar_chart_icon = (
     '<svg class="title-icon" viewBox="0 0 24 24"><path d="M4 20 H20"/><path d="M7 16 V11 M12 16 V6 M17 16 V9"/></svg>')
@@ -875,7 +862,6 @@ fake_stat_icon = (
 share_stat_icon = (
     '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3 V12 L18.5 18"/></svg>')
 
-
 def fake_rate_rows(dataset, column, minimum_postings=0):
     groups = dataset.groupby(column)['fraudulent'].agg(['mean', 'count']).reset_index()
     groups = groups[groups['count'] >= minimum_postings]
@@ -884,12 +870,10 @@ def fake_rate_rows(dataset, column, minimum_postings=0):
         rows.append((str(group[column]), group['mean'] * 100, int(group['count'])))
     return sorted(rows, key=lambda row: row[1], reverse=True)
 
-
 def make_stat_card_html(icon, number, caption, color_class, card_number):
     return (f'<div class="stat-card" style="animation-delay: {card_number * 0.1}s">'
             f'<div class="stat-icon {color_class}">{icon}</div>'
             f'<div><div class="stat-number">{number}</div><div class="stat-caption">{caption}</div></div></div>')
-
 
 def make_fake_rate_chart_html(title, subtitle, icon, rows, average_rate, card_number):
     highest = max(row[1] for row in rows + [('', average_rate, 0)]) * 1.08
@@ -911,7 +895,6 @@ def make_fake_rate_chart_html(title, subtitle, icon, rows, average_rate, card_nu
              '<span><span class="legend-swatch" style="background: var(--icon-color)"></span>Below average</span>'
              f'<span><span class="legend-line"></span>Average fake rate ({average_rate:.1f}%)</span></div></div>')
     return html
-
 
 def make_missing_chart_html(dataset, card_number):
     dropped_columns = ['salary_range', 'department']
@@ -935,7 +918,6 @@ def make_missing_chart_html(dataset, card_number):
              '<span><span class="legend-swatch" style="background: var(--muted-text); opacity: 0.55"></span>'
              'Dropped by clean.py (mostly empty)</span></div></div>')
     return html
-
 
 def show_data_charts():
     raw_file = os.path.join(project_folder, 'data', 'raw', 'fake_job_postings.csv')
@@ -990,7 +972,6 @@ def show_data_charts():
                                               bar_chart_icon, employment_rows, average_rate, 1), unsafe_allow_html=True)
         st.markdown(make_missing_chart_html(dataset, 3), unsafe_allow_html=True)
 
-
 def make_comparison_table_html(comparison):
     metric_columns = ['accuracy', 'precision', 'recall', 'f1', 'roc_auc']
     metric_names = ['Accuracy', 'Precision', 'Recall', 'F1', 'ROC AUC']
@@ -1023,7 +1004,6 @@ def make_comparison_table_html(comparison):
     html += '</tbody></table></div>'
     return html
 
-
 def make_f1_chart_html(real_models):
     html = (f'<div class="chart-card"><div class="section-title">{bar_chart_icon}F1 score per model</div>'
             '<div class="chart-subtitle">Balances precision and recall for fake postings. Higher is better.</div>')
@@ -1036,7 +1016,6 @@ def make_f1_chart_html(real_models):
                  f'<div class="bar-value">{row["f1"]:.3f}</div></div>')
     html += '</div>'
     return html
-
 
 def show_model_comparison():
     comparison_file = os.path.join(project_folder, 'models', 'comparison.csv')
@@ -1071,7 +1050,6 @@ def show_model_comparison():
                     '<div class="metric-chip"><b>ROC AUC</b>How well fake postings are ranked above real ones. '
                     '0.5 is guessing, 1 is perfect.</div>'
                     '</div>', unsafe_allow_html=True)
-
 
 def show_app():
     st.set_page_config(page_title='Fake Job Detector', page_icon=':material/shield:', layout='wide')
@@ -1111,7 +1089,6 @@ def show_app():
 
     with comparison_tab:
         show_model_comparison()
-
 
 if __name__ == '__main__':
     if runtime.exists():

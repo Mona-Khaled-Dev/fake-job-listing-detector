@@ -18,7 +18,6 @@ fake-job-listing-detector/
 │   └── processed/            output of clean.py (x/y train and test CSVs)
 ├── models/
 │   ├── decision_tree/        train.py, test.py, predict.py
-│   ├── k_means/              train.py, test.py, predict.py
 │   ├── naive_bayes/          train.py, test.py, predict.py
 │   ├── neural_network/       train.py, test.py, predict.py
 │   └── compare.py            scores every model on the same test set -> models/comparison.csv
@@ -73,7 +72,6 @@ The models turn `text` into numbers with TF-IDF and the categories with one-hot 
 | Decision tree | text + categories + yes/no flags | grid search over depth, split and leaf size, 3-fold CV |
 | Neural network (MLP) | text + categories + yes/no flags | hidden layer sizes, 3-fold CV |
 | Naive Bayes (multinomial) | text only (single words and word pairs) | none yet |
-| K-Means (2 clusters) | text only | none yet (unsupervised) |
 
 ## Results
 
@@ -84,7 +82,6 @@ From `models/compare.py` on the same test set (3,518 postings):
 | Neural network | 0.983 | 0.878 | 0.754 | **0.811** | **0.985** |
 | Decision tree | 0.969 | 0.674 | 0.702 | 0.688 | 0.842 |
 | Naive Bayes | 0.840 | 0.210 | 0.830 | 0.335 | 0.930 |
-| K-Means | 0.837 | 0.144 | 0.474 | 0.221 | 0.730 |
 | Always "real" (baseline) | 0.951 | 0.000 | 0.000 | 0.000 | 0.500 |
 
 Only about 5% of postings are fake, so a model that always says "real" is already 95% accurate. That is why F1 and ROC AUC matter more than accuracy here. The neural network does best. Naive Bayes catches the most fake postings (highest recall) but also flags many real ones.
